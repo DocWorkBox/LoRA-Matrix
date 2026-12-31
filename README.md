@@ -1,142 +1,110 @@
-# LoRA Matrix
+<p align="center">
+  <a href="https://matrix.docworkbox.com/"><img src="assets/v1.0.0/lora-matrix-icon.png" width="88" height="88" alt="LoRA Matrix 图标"></a>
+</p>
 
-**图片与视频 LoRA 评测台。好不好，放在一起看。**
+<h1 align="center">LoRA Matrix</h1>
 
-训练后的 LoRA 有没有起作用，强度多少合适？LoRA Matrix 可以固定提示词、种子和参考条件，批量测试不同 LoRA 与强度，把图片和视频排成矩阵，方便比较、复查和导出。
+<p align="center">
+  <strong>固定提示词和种子，把不同 LoRA 强度下的图片和视频并排比较。</strong><br>
+  自己盲选，或让 Agent 看图、打分，推荐合适的强度。
+</p>
 
-连接你自己的 ComfyUI 或 RunningHub，在 Windows 和 macOS 上使用。
+<p align="center">
+  <a href="https://matrix.docworkbox.com/">访问官网</a>　·　
+  <a href="https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v1.0.1/LoRA-Matrix-1.0.1.exe">下载 Windows 版</a>　·　
+  <a href="https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v1.0.1/LoRA-Matrix-1.0.1.dmg">下载 macOS 版</a>　·　
+  <a href="https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v1.0.1">v1.0.1 发布说明</a>
+</p>
 
-[访问官网](https://matrix.doxora.work/) · [GitHub 下载](https://github.com/DocWorkBox/LoRA-Matrix/releases) · [夸克网盘下载](https://pan.quark.cn/s/7ce9f891c838)
+![LoRA Matrix 1.0.0 深色工作台，Z-Image 桌面机器人原模型与不同 LoRA 强度对比](assets/v1.0.0/workbench-dark-1.0.0.jpg)
 
-![LoRA Matrix 石墨青柠夜间界面：完整四步配置与 Qwen-Image 强度矩阵](https://matrix.doxora.work/workbench-dark.jpg)
-
-*工作台界面示例（0.2.0 截图），图中为 Qwen-Image 的三档 LoRA 强度历史结果。当前正式版本见下方下载入口。*
+上排是 Z-Image 原模型的输出，下排是同一只桌面机器人在 `0.40`、`0.60`、`0.80`、`1.00` 下的实测结果。**强度起点、终点和步进都能自定义**。如果喜欢中间两张，可以把下一轮缩到 `0.60–0.80`，每隔 `0.05` 再比一次。
 
 <details>
-<summary>查看日间界面 · 云白钴蓝</summary>
+<summary>查看浅色工作台</summary>
 
-![LoRA Matrix 云白钴蓝日间界面](https://matrix.doxora.work/workbench-light.jpg)
+![LoRA Matrix 1.0.0 浅色工作台，同一组 Z-Image 评测记录](assets/v1.0.0/workbench-light-1.0.0.jpg)
 
 </details>
 
-## 下载与安装
+## 跑第一轮对比
 
-当前正式版本：**[v0.3.0](https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v0.3.0)**。后续更新可在[最新正式版页面](https://github.com/DocWorkBox/LoRA-Matrix/releases/latest)查看。
+先连接本地或远程 **ComfyUI**，也可以选择 **RunningHub 国内站或国际站**，填写对应站点的 API Key。安装包不含模型和算力，云端生成可能产生费用。普通矩阵测试、盲选、历史和导出均无需登录。
 
-| 平台 | 下载文件 | 使用方式 |
-| --- | --- | --- |
-| Windows 10 / 11 x64 | [LoRA Matrix 0.3.0.exe](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v0.3.0/LoRA-Matrix-0.3.0.exe) | 便携版，下载后直接运行 |
-| macOS Apple Silicon（M1 及更新芯片） | [LoRA Matrix 0.3.0.dmg](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v0.3.0/LoRA-Matrix-0.3.0.dmg) | 打开 DMG，将应用拖入“应用程序” |
-
-- **GitHub Releases**：[查看版本说明与安装包](https://github.com/DocWorkBox/LoRA-Matrix/releases)。[SHA256SUMS.txt](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v0.3.0/SHA256SUMS.txt) 提供本版安装包的完整性校验值。
-- **夸克网盘**：[打开分享页下载](https://pan.quark.cn/s/7ce9f891c838)。网盘中的版本以实际文件为准。
-
-macOS 安装包尚未使用 Apple Developer ID 签名或公证。如系统阻止打开，请先确认下载来源和文件完整性，再按系统提示在“系统设置 → 隐私与安全性”中允许该应用打开；无需关闭系统的全局安全保护。
-
-> 软件不附带 ComfyUI、模型、自定义节点或算力。你需要准备可用的本地／远程 ComfyUI，或自己的 RunningHub 账号、API Key 与额度。
-
-## 0.3.0 更新
-
-- **半星评分与筛选**：为结果打分，按指定星级或以上筛选。
-- **自定义矩阵轴**：选择 X/Y 轴字段并按当前布局和筛选导出画布。
-- **图片与视频竞技场**：在相同提示条件下盲选结果，完成比较后查看偏好。
-- **更多测试配置**：LoRA 上限提高到 30，支持按提示词组隔离参考素材，新增 FastH3 Omni，并支持展开配置与重命名历史测试。
-
-完整更新与验证范围见 [v0.3.0 发布说明](https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v0.3.0)。
-
-## 0.2.4 更新
-
-- **复用历史测试配置**：在历史记录删除按钮旁点击“复用”，恢复模型、全部提示词、LoRA、采样组合、种子和参考素材等参数，编辑后再运行。
-- **ZIP 参数说明**：下载结果 ZIP 时附带 `测试配置.txt`，保存所有提示词、模型及采样参数、种子和逐项文件对应关系。
-- **最多 8 组种子**：添加、随机生成或删除种子，每组均展开全部提示词、LoRA 强度与采样组合；矩阵和导出画布按种子区分，旧单种子历史继续兼容。
-
-本地 679 项自动测试通过，本次两端安装包的 6 个共用运行文件逐字节一致。完整验证范围与待验项见 [v0.2.4 发布说明](https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v0.2.4)。
-
-## 0.2.3 更新
-
-- 新增 **FLUX.3 Image Klein Base、原生 16 步蒸馏版**，均提供文生图与参考编辑模式。
-- 新增 **MOSS-Image SFT / Base** 文生图及 Ostris 实验编辑入口；四种模式优先使用 **W4A8 GPTQ 编码器 + small VAE**，保留兼容文件回退和手动选择。
-- **Qwen Image 2.1 / Turbo、FLUX.3 Base / 蒸馏编辑**支持最多 **10 张参考图**，保留上传顺序并拦截超出上限的输入。
-- 更新模型文件自动匹配与 RunningHub 收藏规则，区分 Base、蒸馏模型及官方新旧文件名。
-- 增补 Qwen、FLUX.3 与 FastH3 的真实 LoRA 对照记录。MOSS SFT / Base 已在 Windows 本地完成原模型出图与图片检查；MOSS 编辑、真实 LoRA 等仍需独立验收。
-
-完整更新与验证范围见 [v0.2.3 发布说明](https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v0.2.3)。
-
-## 0.2.2 更新
-
-- 新增 **FastH3 8-Step V2** 文生音视频，以及 **Qwen Image 2.1 Turbo** 文生图与图片编辑入口。
-- Qwen Turbo 默认采用 **官方 8 步 Sigma 序列**，也可在采样设置中切换 Simple、Karras 等调度器。
-- RunningHub 一键收藏先检查模型目录与已有收藏，跳过已就绪项目，只补齐缺项；改进登录过期提示与继续收藏流程。
-- 新增 **运行中释放显存**：直连 ComfyUI 时，可设置每隔 N 个图像或视频任务卸载模型、清理缓存。RunningHub 暂不开放本应用使用的手动释放接口，RH 模式会禁用相关开关并显示说明。
-- 改进模型目录扫描、超时反馈与提交前检查，减少重复读取目录造成的等待。
-
-完整更新与验证范围见 [v0.2.2 发布说明](https://github.com/DocWorkBox/LoRA-Matrix/releases/tag/v0.2.2)。
-
-## 能做什么
-
-### 图片和视频，都能并排比较
-
-- 一次设置 **最多 30 个 LoRA 对比项**，可以选择 LoRA 或原模型基准，再按起始、结束和步进值生成强度矩阵。
-- 固定提示词、种子、尺寸和采样参数，减少比较时的干扰变量。
-- 调整结果预览大小，自动适应画布，或收起配置面板，把空间留给结果。
-- 视频可以单条播放、从头同步播放、全部暂停；打开详情后听声音、看细节。
-
-[查看视频评测介绍与实测片段](https://matrix.doxora.work/#capabilities)
-
-### 不只试强度，也能试采样和参考素材
-
-- 采样器与调度器可以固定使用，也可以配成组合测试；支持搜索、增删和排序，组合按行执行。
-- 保留加速 LoRA、模型架构检查与对应模型的默认采样参数。
-- 按模型能力使用参考图编辑、视频首帧或首尾帧。
-- **MiniMax H3 多参考模式**支持图片、视频、音频单独使用或混合使用，参考视频是否引用原声可以单独设置。
-- **Wan 2.2 A14B** 支持高低噪声 LoRA 配对，也能只测试其中一个阶段。
-- **Krea 2 Edit** 提供 KV Cache 开关；仅在 LoRA 训练时启用了该选项才开启，普通 Edit LoRA 保持关闭。
-
-### 接上生成服务，留下每一轮结果
-
-- 连接本地／远程 ComfyUI，或 RunningHub 国内站／国际站。RunningHub 提供 24G、48G Plus 与 Ultra 84G 选项。
-- 扫描节点和模型，自动匹配主模型、VAE 与文本编码器；匹配不到时可以手动选择，缺少的资源会提示出来。
-- 不同连接分别保存输入和并发设置；支持任务取消、完成通知与历史单条删除。
-- 运行历史保存在本机，图片提供本地缓存；可以重新打开已有任务继续比较，或一键复用全部测试配置。
-- 图片和视频都能下载原文件或打包 ZIP，ZIP 附带完整测试参数 TXT；图片矩阵还可以导出**自适应比例的 PNG 对比画布**。
-- 石墨青柠夜间模式与云白钴蓝日间模式记住上次选择，切换时不清空输入或历史，也不改变图片、视频的颜色。
-
-## 四步开始
-
-先连接 ComfyUI 或 RunningHub，确认节点与模型扫描完成，再沿着工作台的四个步骤设置：
-
-| 步骤 | 做什么 |
+| 步骤 | 第一次建议这样设置 |
 | --- | --- |
-| 01 模型 | 选择与 LoRA 匹配的模型，检查主模型、VAE、编码器等文件 |
-| 02 提示词 | 写好提示词，按需要加入参考图片、视频或音频 |
-| 03 LoRA | 选择要测试的 LoRA，设置强度范围，按需加入原模型对照或加速 LoRA |
-| 04 采样 | 设置 1–8 组种子，确认步数、输出规格及采样方式，开始测试 |
+| 01　模型 | 选择与 LoRA 训练时一致的基础模型，检查所需节点和权重。 |
+| 02　提示词 | 先用一组提示词。做参考图编辑时，让各档强度使用同一张参考图。 |
+| 03　LoRA | 选一个 LoRA，加入原模型基准。强度从 `0.40` 到 `1.00`，步进 `0.20`。 |
+| 04　采样 | 固定一个种子和一组采样参数。此例预计生成 5 张图，确认任务数后启动矩阵测试。 |
 
-先用一个 LoRA、几个强度跑一轮。确认设置与结果后，再扩大测试范围。
+<details>
+<summary>展开四步设置截图 · LoRA Matrix 1.0.0</summary>
+
+### 01　模型
+
+自动匹配不到文件时可以手动指定。RunningHub 还支持检查并补齐模型收藏。
+
+![模型架构与文件匹配](assets/v1.0.0/workflow-model-1.0.0.jpg)
+
+### 02　提示词
+
+最多添加 9 组正向提示词。支持参考素材的模型可共用图片、视频或音频，也能按组单独设置。
+
+![提示词与参考素材](assets/v1.0.0/workflow-prompt-1.0.0.jpg)
+
+### 03　LoRA
+
+一轮最多比较 30 个 LoRA，原模型基准不占名额。
+
+![选择 LoRA 和设置强度范围](assets/v1.0.0/workflow-lora-1.0.0.jpg)
+
+### 04　采样
+
+最多添加 8 组种子，还能组合测试采样器和调度器。任务数随组合增加，开跑前请核对预计用量。
+
+![采样参数、输出尺寸与预计任务数](assets/v1.0.0/workflow-sampling-1.0.0.jpg)
+
+</details>
+
+## 让 Agent 评分并推荐强度
+
+用邮箱注册 Doc_workBox 免费会员。首次注册需验证邮箱并设置密码。登录后，点击桌面端右上角的 **接入 Agent**。通过 MCP 可接入 Codex、Antigravity（反重力）、WorkBuddy、DeepSeek Harness 和 ZCode。豆包 Work 支持复制配置后手动导入。
+
+保持工作台打开，选择支持图像输入的客户端和模型。可以直接把这段话发给 Agent，再按自己的评测目标修改。
+
+> 用 LoRA Matrix 固定当前提示词和种子，保留原模型基准。先列出强度和预计任务数，等我确认后运行。逐张比较机器人的脸部特征、外壳材质和手指细节，给未评分的图片写入星级。推荐一个适合保留角色特征的强度，说明它比相邻两档好在哪里。
+
+在工作台确认用量后才会提交生成任务。授权的 Agent 可以读取本批缩略图，接入前请确认你信任所选客户端和模型服务。可在面板暂停指定客户端，退出登录后 MCP 访问会暂停。
+
+## 隐藏参数，先选你喜欢的结果
+
+竞技场把同一提示词和参考条件下的结果两两并排，选完再揭晓参数。对比视频时，两侧可同步播放，声音可切换到其中一侧。
+
+![LoRA Matrix 1.0.0 竞技场，隐藏参数后盲选两张机器人图片](assets/v1.0.0/arena-blind-1.0.0.jpg)
+
+- **整理结果**　按半星评分，用星级筛选，切换 X、Y 轴查看不同组合。测试配置侧栏可以收成图标，也能展开到全窗口。
+- **导出与复用**　图片矩阵可按当前布局导出 PNG 对比画布，ZIP 附带 `测试配置.txt`。在本机历史中可重命名评测、查看评分并复用参数。需要长期保留的视频请及时下载原文件。
 
 ## 模型与模式
 
-以下为 v0.2.4 的模型与模式配置基线；v0.3.0 新增 FastH3 Omni。包括同一系列的不同版本与运行模式。
+内置 [62 项模型与模式配置](https://matrix.docworkbox.com/#models)，涵盖 28 项图像生成、15 项图像编辑、14 项视频与音视频、5 项实验配置。1.0 系列为 Ideogram 4.6 Dev、SenseNova U1.6 8B MoT、Fibo 2.0 Dev、P-H3-Image 和 MiniMax H3 Image 增加了生成和编辑入口。能否运行取决于所连接环境的节点、模型文件与可用算力。
 
-| 类别 | 数量 | 范围 |
+## 下载与更新
+
+| 系统 | 1.0.1 完整包 | 安装方式 |
 | --- | --- | --- |
-| 图像生成 | 23 | FLUX.1 / FLUX.2 / FLUX.3 Image Klein Base 与 16 步蒸馏、MOSS-Image SFT / Base、SD 1.5、SDXL、Chroma、Qwen-Image / 2512 / 2.1 / 2.1 Turbo、Anima、Z-Image / Turbo、FLUX.2 Klein Base / Turbo、Boogu Image、Krea 2 Raw / Turbo |
-| 图像编辑 | 10 | FLUX.1 Kontext、Qwen-Image-Edit / 2509 / 2511、Qwen Image 2.1 / 2.1 Turbo Edit、FLUX.3 Image Klein Base / 蒸馏 Edit、FireRed-Image-Edit-1.1、Boogu Image Edit |
-| 视频与音视频 | 13 | FastH3 8-Step V2、Wan 2.1 / 2.2、LTX-2 / 2.3 / 2.5、MiniMax H3 首尾帧与多参考模式 |
-| 实验模式 | 5 | MOSS-Image SFT / Base Ostris Edit、Ideogram4、Krea 2 Raw Edit、Krea 2 Turbo Edit |
+| Windows 10 / 11 x64 | [LoRA-Matrix-1.0.1.exe](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v1.0.1/LoRA-Matrix-1.0.1.exe) | 便携版，下载后直接运行 |
+| macOS · Apple 芯片 | [LoRA-Matrix-1.0.1.dmg](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v1.0.1/LoRA-Matrix-1.0.1.dmg) | 打开镜像，将应用拖入「应用程序」 |
 
-[查看官网模型介绍](https://matrix.doxora.work/#models)
+[SHA-256 校验值](https://github.com/DocWorkBox/LoRA-Matrix/releases/download/v1.0.1/SHA256SUMS.txt) · [历次发布](https://github.com/DocWorkBox/LoRA-Matrix/releases) · [夸克网盘](https://pan.quark.cn/s/7ce9f891c838)（网盘版本以分享页为准）
 
-这些是内置配置，不代表软件附带模型文件，也不代表每种环境和 LoRA 都能直接兼容。实际运行需要对应的模型与节点，实验模式的兼容性和效果以实际结果为准。
+- **已安装 1.0.0**　启动时会检查 GitHub Releases。点击「立即更新」只下载有变化的部分，校验完成后点击「立即重启」即可使用新版。选择「稍后更新」后，本次使用不再提醒，下次启动再提示。
+- **从 0.x 升级**　退出旧版，备份历史和连接配置，再下载对应系统的完整包。后续若运行环境变化，应用也会提示下载完整包。
+- **安装提示**　macOS 版使用本地签名，未经 Apple Developer ID 签名和公证。Windows 版未做发行签名。请核对下载来源和校验值。macOS 读取已保存的连接时可能请求钥匙串授权。
 
-## 使用前了解
+## 账号与隐私
 
-- **MOSS 编辑需要额外的 Ostris 插件节点。** 模型文件齐全仍需后端节点支持；文生图默认组合的验证不能替代编辑与真实 LoRA 验收。
-- **Qwen 2.1 与 FLUX.3 编辑最多 10 张参考图。** 参考数量支持不保证复杂多主体排列、颜色或细节严格保真。
-- **H3 多参考模式至少需要一份素材。** 最多 9 张图片、3 段视频、3 段独立音频，合计最多 12 个文件；本地 ComfyUI 使用视频参考时需要 VideoHelperSuite。
-- **视频需要主动保存。** 视频目前通过流式代理播放，不是永久本地缓存；需要长期保留时，请下载原文件。
-- **视频有没有声音取决于模型和生成结果。** 矩阵同步播放不保证逐帧锁定；PNG 对比画布仅用于图片结果。
-- **RunningHub 连接与网页收藏登录是两件事。** API Key 连接成功，不代表网页收藏会话已经登录；国内站和国际站分别使用各自的账号与配置。
-- **生成完成不等于效果合格。** 仍需检查 LoRA 是否匹配，以及画面、动作、声音和参考素材是否符合预期。
+**1.0.1** 起，登录后账号按 macOS、Windows 等桌面系统分别记录首次和最近使用时间。工作台沿用图中的 1.0.0 布局和操作方式。
 
-本仓库用于托管 LoRA Matrix 的正式安装包、版本说明与产品介绍，不作为源代码仓库使用。
+首次联网会登记随机安装编号、系统类别和软件版本。详细匿名使用统计需你主动开启，可随时关闭。安装编号和匿名使用编号均不与会员账号关联。桌面推广可选「今日不再推送」，登录后也可在「账号与隐私」中关闭。
